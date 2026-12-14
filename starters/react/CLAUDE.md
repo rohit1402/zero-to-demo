@@ -2,6 +2,7 @@
 
 Vite, React 19, TypeScript, Tailwind 4. Talks to either backend through `src/lib/api.ts` (shared contract).
 
+- Node 22.23.5 (`.nvmrc`). Exact versions only (`.npmrc` has `save-exact`).
 - Setup: `npm ci`
 - Run: `npm run dev` (port 5173, proxies `/api` to `VITE_API_TARGET`, default `http://localhost:8000`)
 - Test: `npm test` (Vitest). E2E: `npx playwright install chromium` once, then `npm run e2e -- --trace off`.

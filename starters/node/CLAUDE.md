@@ -1,7 +1,8 @@
 # Node.js backend
 
-Node 22.13+, Express 5, TypeScript (run with tsx), SQLite via the built-in `node:sqlite`. Serves the shared contract in `../contract/openapi.yaml`.
+Node 22.23.5, Express 5, TypeScript (run with tsx), SQLite via the built-in `node:sqlite`. Serves the shared contract in `../contract/openapi.yaml`.
 
+- Node 22.23.5 (`.nvmrc`). Exact versions only (`.npmrc` has `save-exact`).
 - Setup: `npm ci && cp .env.example .env`
 - Run: `npm run dev` (port 8000)
 - Test: `npm test` (Vitest + Supertest). Type check: `npm run build`
