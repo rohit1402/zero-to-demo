@@ -1,9 +1,3 @@
-"""Provider-agnostic embeddings for retrieval. Claude has no embeddings API, so pick one here.
-
-EMBED_PROVIDER: mock | openai | gemini | ollama | openai_compatible
-EMBED_MODEL: model id for that provider (required unless mock)
-"""
-
 import hashlib
 import math
 import re

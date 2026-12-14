@@ -4,7 +4,6 @@ import { ChatPanel } from './components/ChatPanel';
 import { ItemsPanel } from './components/ItemsPanel';
 import { api, type Health } from './lib/api';
 
-/** Panels appear for the features the backend reports, so one frontend fits every backend variant. */
 export default function App() {
   const [health, setHealth] = useState<Health | null>(null);
   const [error, setError] = useState('');

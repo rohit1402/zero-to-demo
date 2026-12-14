@@ -1,10 +1,3 @@
-"""Built-in tools: web search, HTTP GET and read-only SQL on the starter's database.
-
-Mock mode (TOOLS_MOCK=1, on by default with LLM_PROVIDER=mock) replays recorded results from
-recordings.json, or a canned answer, so the loop can be built without network or keys.
-Set TOOLS_RECORD=1 with real tools to save results for later replay in the demo.
-"""
-
 import json
 import sqlite3
 from pathlib import Path

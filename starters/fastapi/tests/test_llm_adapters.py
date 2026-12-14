@@ -1,5 +1,3 @@
-"""Adapter request shapes, checked offline with a fake HTTP transport. No keys or usage."""
-
 import json
 
 import httpx
@@ -10,13 +8,12 @@ from app.llm.base import ToolCall
 TOOLS = [{"name": "get_time", "description": "Time", "parameters": {"type": "object", "properties": {}}}]
 HISTORY = [
     {"role": "user", "content": "what time is it"},
-    {"role": "assistant", "content": "", "tool_calls": [ToolCall("t1", "get_time", {})], "raw": None},
+    {"role": "assistant", "content": "", "tool_calls": [ToolCall("t1", "get_time", {})], "provider_content": None},
     {"role": "tool", "tool_call_id": "t1", "name": "get_time", "content": "noon"},
 ]
 
 
 def _client(lib, seen: list, reply: dict):
-    """The Anthropic SDK uses httpx2; the OpenAI SDK uses httpx. Same API for a fake transport."""
 
     def handler(request):
         seen.append(request)

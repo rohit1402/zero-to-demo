@@ -1,13 +1,10 @@
-"""Tiny MCP server used by the tests."""
-
 from mcp.server.mcpserver import MCPServer
 
 server = MCPServer("echo")
 
 
-@server.tool()
+@server.tool(description="Return the text in upper case.")
 def shout(text: str) -> str:
-    """Return the text in upper case."""
     return text.upper()
 
 

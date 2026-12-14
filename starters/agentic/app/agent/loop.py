@@ -1,8 +1,3 @@
-"""Provider-agnostic agent loop with tool calling, MCP tools, handoffs and a trace.
-
-The trace is what the React trace viewer shows: every model step, tool call, result and handoff.
-"""
-
 import asyncio
 import json
 import time
@@ -24,7 +19,7 @@ def _ms(t0: float) -> float:
 
 def tool_specs(agent: Agent) -> list[dict]:
     specs = [BUILTIN[name][0] for name in agent.tools if name in BUILTIN]
-    if agent.use_mcp:
+    if agent.include_mcp_tools:
         specs += mcp_manager.specs()
     for target in agent.handoffs:
         specs.append(

@@ -4,5 +4,5 @@ Adds streaming chat (`POST /api/ai/stream`, server-sent events), document ingest
 (`POST /api/ai/ingest`, `GET /api/ai/search`) and a retrieval-augmented answer (`POST /api/ai/ask`).
 Vectors live as JSON in the `documents` table; search is cosine in Python, fine for demo-sized data.
 
-- Embeddings: `EMBED_PROVIDER` and `EMBED_MODEL` in `.env`. Mock embeddings are hashed words, good enough to build with.
+- Embeddings: Claude has no embeddings API, so `EMBED_PROVIDER` picks one: `mock` (hashed words, good enough to build with), `openai`, `gemini`, `ollama`, `openai_compatible`. `EMBED_MODEL` is required unless mock.
 - Test: `pytest -q tests/test_ai_plus.py`

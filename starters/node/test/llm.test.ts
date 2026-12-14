@@ -4,7 +4,6 @@ import { describe, expect, it } from 'vitest';
 import { AnthropicLLM } from '../src/llm/anthropic.js';
 import { OpenAICompatibleLLM } from '../src/llm/openai.js';
 
-/** Adapter request shapes, checked offline with a fake fetch. No keys or usage. */
 function fakeFetch(seen: { url: string; init: RequestInit }[], reply: object) {
   return async (url: string | URL | Request, init?: RequestInit) => {
     seen.push({ url: String(url), init: init ?? {} });

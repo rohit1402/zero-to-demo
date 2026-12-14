@@ -1,6 +1,5 @@
 import type { ChatMessage, LLM } from './types.js';
 
-/** Deterministic mock: no keys, no usage. Default during build. */
 export class MockLLM implements LLM {
   name = 'mock';
 
