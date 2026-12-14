@@ -2,7 +2,7 @@
   "servers": {
     "filesystem": {
       "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-filesystem", "./data"]
+      "args": ["-y", "@modelcontextprotocol/server-filesystem@2.4.3", "./data"]
     },
     "remote-example": {
       "url": "https://example.com/mcp",

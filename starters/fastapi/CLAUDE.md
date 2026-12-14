@@ -5,6 +5,7 @@ Python, FastAPI, Pydantic, SQLite (stdlib). Serves the shared contract in `../co
 - Setup: `uv venv && . .venv/bin/activate && uv pip install -r requirements-dev.txt && cp .env.example .env`
 - Run: `uvicorn app.main:app --reload --port 8000`
 - Test: `pytest -q`
+- Dependencies: exact pins in `requirements.in` and `requirements-dev.in`. After changing one: `uv pip compile --universal --python-version 3.13 --no-header --no-annotate requirements.in -o requirements.txt` (same for dev).
 - Deploy (free tier): Render web service, start command `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
 
 Environment (`.env`, copied from `.env.example`)

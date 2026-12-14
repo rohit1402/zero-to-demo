@@ -26,7 +26,7 @@ Install and check, each in a subagent so the logs stay out of the main context:
 - React: `cd app/web && npm ci && npm test`
 
 Stack with no starter, or hackathon rules that forbid prior code: scaffold with the framework's official CLI
-(for example `npm create vite@latest`), wire one passing smoke test, and copy the mock-switch pattern from the
+(for example `npm create vite@9.4.1`, always with an exact version), wire one passing smoke test, and copy the mock-switch pattern from the
 nearest starter. After the run the retro proposes saving it as a new starter.
 
 Delete what the idea does not need (for example the items panel) only after the demo path works.
