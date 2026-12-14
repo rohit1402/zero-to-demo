@@ -1,5 +1,6 @@
 # Status
 
+- Mode:
 - Phase: 0 (intake)
 - Next step:
 - Tracking issue: #

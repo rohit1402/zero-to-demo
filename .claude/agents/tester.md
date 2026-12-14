@@ -1,6 +1,6 @@
 ---
 name: tester
-description: Tests the demo path end to end and files bugs. Use after each build PR and before freeze.
+description: Tests the demo path end to end and files bugs. Use after each build PR and before the cut.
 tools: Read, Write, Edit, Glob, Grep, Bash
 model: sonnet
 ---
