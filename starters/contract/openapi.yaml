@@ -1,0 +1,165 @@
+openapi: 3.1.0
+info:
+  title: zero-to-demo shared API
+  version: 0.1.0
+  description: >
+    One contract served by both the Node and FastAPI starters, so the React starter
+    works with either. Paths under /api/ai and /api/agent exist only when the AI or
+    agentic overlay is installed.
+paths:
+  /api/health:
+    get:
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, backend, llm_provider]
+                properties:
+                  status: { type: string, enum: [ok] }
+                  backend: { type: string, enum: [node, fastapi] }
+                  llm_provider: { type: string }
+                  features: { type: array, items: { type: string } }
+  /api/items:
+    get:
+      responses:
+        "200":
+          description: All items
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Item" } }
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ItemCreate" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Item" }
+  /api/items/{id}:
+    get:
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200":
+          description: One item
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Item" }
+        "404": { description: Not found }
+  /api/ai/chat:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ChatRequest" }
+      responses:
+        "200":
+          description: Model reply
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ChatResponse" }
+  /api/ai/stream:
+    post:
+      description: Server-sent events. Each event is `data: {"delta": "..."}`, ending with `data: [DONE]`. AI overlay only.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ChatRequest" }
+      responses:
+        "200": { description: text/event-stream }
+  /api/ai/search:
+    get:
+      description: Retrieval over the documents table. AI overlay only.
+      parameters:
+        - { name: q, in: query, required: true, schema: { type: string } }
+        - { name: k, in: query, schema: { type: integer, default: 3 } }
+      responses:
+        "200":
+          description: Top matches
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id: { type: integer }
+                    title: { type: string }
+                    body: { type: string }
+                    score: { type: number }
+  /api/agent/run:
+    post:
+      description: Runs the agent loop and returns its answer with a full trace. Agentic overlay only.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [input]
+              properties:
+                input: { type: string }
+                agent: { type: string, description: Optional named agent for handoffs }
+      responses:
+        "200":
+          description: Final answer and trace
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  output: { type: string }
+                  trace: { type: array, items: { $ref: "#/components/schemas/TraceStep" } }
+components:
+  schemas:
+    Item:
+      type: object
+      required: [id, title, description, created_at]
+      properties:
+        id: { type: integer }
+        title: { type: string }
+        description: { type: string }
+        created_at: { type: string }
+    ItemCreate:
+      type: object
+      required: [title]
+      properties:
+        title: { type: string, minLength: 1 }
+        description: { type: string }
+    ChatMessage:
+      type: object
+      required: [role, content]
+      properties:
+        role: { type: string, enum: [user, assistant] }
+        content: { type: string }
+    ChatRequest:
+      type: object
+      required: [messages]
+      properties:
+        system: { type: string }
+        messages: { type: array, items: { $ref: "#/components/schemas/ChatMessage" } }
+    ChatResponse:
+      type: object
+      required: [reply, provider]
+      properties:
+        reply: { type: string }
+        provider: { type: string }
+    TraceStep:
+      type: object
+      required: [type]
+      properties:
+        type: { type: string, enum: [model, tool_call, tool_result, handoff, final, error] }
+        agent: { type: string }
+        name: { type: string }
+        input: {}
+        output: {}
+        ms: { type: number }
