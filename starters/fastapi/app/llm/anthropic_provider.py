@@ -1,5 +1,3 @@
-"""Claude through the official Anthropic SDK."""
-
 from typing import Iterator
 
 import anthropic
@@ -12,29 +10,38 @@ DEFAULT_MODEL = "claude-opus-5-5"
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
 
 
+def _tool_result_block(message: dict) -> dict:
+    block = {"type": "tool_result", "tool_use_id": message["tool_call_id"], "content": str(message["content"])}
+    if message.get("is_error"):
+        block["is_error"] = True
+    return block
+
+
+def _assistant_content(message: dict) -> list[dict] | str:
+    if message.get("provider_content") is not None:
+        return message["provider_content"]
+    if not message.get("tool_calls"):
+        return message["content"]
+    text = [{"type": "text", "text": message["content"]}] if message.get("content") else []
+    calls = [{"type": "tool_use", "id": c.id, "name": c.name, "input": c.args} for c in message["tool_calls"]]
+    return text + calls
+
+
 def _to_anthropic(messages: list[dict]) -> list[dict]:
-    out: list[dict] = []
-    for m in messages:
-        if m["role"] == "tool":
-            block = {"type": "tool_result", "tool_use_id": m["tool_call_id"], "content": str(m["content"])}
-            if m.get("is_error"):
-                block["is_error"] = True
-            # All results for one assistant turn go back in a single user message.
-            if out and out[-1]["role"] == "user" and isinstance(out[-1]["content"], list) and out[-1].get("_results"):
-                out[-1]["content"].append(block)
-            else:
-                out.append({"role": "user", "content": [block], "_results": True})
-        elif m["role"] == "assistant" and m.get("raw") is not None:
-            out.append({"role": "assistant", "content": m["raw"]})
-        elif m["role"] == "assistant" and m.get("tool_calls"):
-            content = [{"type": "text", "text": m["content"]}] if m.get("content") else []
-            content += [{"type": "tool_use", "id": c.id, "name": c.name, "input": c.args} for c in m["tool_calls"]]
-            out.append({"role": "assistant", "content": content})
+    converted: list[dict] = []
+    previous_was_tool_result = False
+    for message in messages:
+        is_tool_result = message["role"] == "tool"
+        if is_tool_result and previous_was_tool_result:
+            converted[-1]["content"].append(_tool_result_block(message))
+        elif is_tool_result:
+            converted.append({"role": "user", "content": [_tool_result_block(message)]})
+        elif message["role"] == "assistant":
+            converted.append({"role": "assistant", "content": _assistant_content(message)})
         else:
-            out.append({"role": m["role"], "content": m["content"]})
-    for m in out:
-        m.pop("_results", None)
-    return out
+            converted.append({"role": message["role"], "content": message["content"]})
+        previous_was_tool_result = is_tool_result
+    return converted
 
 
 class AnthropicLLM:
@@ -70,8 +77,8 @@ class AnthropicLLM:
             return LLMResponse(text="The model declined this request.", stop_reason="refusal")
         text = "".join(b.text for b in resp.content if b.type == "text")
         calls = [ToolCall(id=b.id, name=b.name, args=dict(b.input)) for b in resp.content if b.type == "tool_use"]
-        raw = [b.model_dump(exclude_none=True) for b in resp.content]
-        return LLMResponse(text=text, tool_calls=calls, raw=raw, stop_reason=resp.stop_reason)
+        provider_content = [b.model_dump(exclude_none=True) for b in resp.content]
+        return LLMResponse(text=text, tool_calls=calls, provider_content=provider_content, stop_reason=resp.stop_reason)
 
     def stream(self, messages, system=None) -> Iterator[str]:
         with self.client.messages.stream(**self._params(messages, system, None, 64000)) as stream:

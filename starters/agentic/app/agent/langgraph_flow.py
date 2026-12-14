@@ -1,10 +1,3 @@
-"""Optional LangGraph engine for ideas that need branching flows (AGENT_ENGINE=langgraph).
-
-Example graph: a router node picks which agent handles the request, then that agent runs the
-normal loop. Replace the routing rule and add nodes for the event's idea.
-Install with: pip install -r requirements-langgraph.txt
-"""
-
 from typing import TypedDict
 
 from .loop import run_agent

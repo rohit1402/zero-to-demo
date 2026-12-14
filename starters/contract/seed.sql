@@ -1,4 +1,3 @@
--- Shared seed data for every backend starter. Replace the rows with ones that fit the event's idea.
 CREATE TABLE IF NOT EXISTS items (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   title TEXT NOT NULL,

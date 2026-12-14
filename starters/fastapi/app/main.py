@@ -25,12 +25,16 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Every module in app/routers with a `router` is mounted. Overlays (AI, agentic) add files here.
-for mod in sorted(pkgutil.iter_modules(routers.__path__), key=lambda m: m.name):
-    module = importlib.import_module(f"app.routers.{mod.name}")
-    if hasattr(module, "router"):
-        app.include_router(module.router, prefix="/api")
-        FEATURES.append(getattr(module, "FEATURE", mod.name))
+
+def mount_every_router_module(app: FastAPI) -> None:
+    for mod in sorted(pkgutil.iter_modules(routers.__path__), key=lambda m: m.name):
+        module = importlib.import_module(f"app.routers.{mod.name}")
+        if hasattr(module, "router"):
+            app.include_router(module.router, prefix="/api")
+            FEATURES.append(getattr(module, "FEATURE", mod.name))
+
+
+mount_every_router_module(app)
 
 
 @app.get("/api/health")

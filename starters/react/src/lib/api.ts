@@ -1,4 +1,3 @@
-/** Typed client for the shared API contract (starters/contract/openapi.yaml). */
 export type Item = { id: number; title: string; description: string; created_at: string };
 export type Health = { status: 'ok'; backend: string; llm_provider: string; features?: string[] };
 export type ChatMessage = { role: 'user' | 'assistant'; content: string };

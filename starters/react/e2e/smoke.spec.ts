@@ -1,6 +1,5 @@
 import { expect, test } from '@playwright/test';
 
-// Demo-path smoke test. The tester agent extends this to follow docs/demo-script.md step by step.
 test('demo path: agent run shows a trace', async ({ page }) => {
   await page.route('**/api/health', (r) =>
     r.fulfill({ json: { status: 'ok', backend: 'fastapi', llm_provider: 'mock', features: ['items', 'ai', 'agent'] } }),

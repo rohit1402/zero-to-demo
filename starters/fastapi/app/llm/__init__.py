@@ -1,5 +1,3 @@
-"""Pick the LLM adapter from LLM_PROVIDER. Default is mock, so nothing spends usage by accident."""
-
 from functools import lru_cache
 
 from app.config import env

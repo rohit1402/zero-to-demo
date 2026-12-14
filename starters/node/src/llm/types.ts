@@ -1,4 +1,3 @@
-/** Provider-agnostic chat interface. Same shape as the FastAPI starter's app/llm. */
 export type ChatMessage = { role: 'user' | 'assistant'; content: string };
 
 export interface LLM {

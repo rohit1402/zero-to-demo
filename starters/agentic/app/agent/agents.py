@@ -1,8 +1,3 @@
-"""Named agents. Each one has a system prompt, the tools it may use and who it may hand off to.
-
-Edit this file for the event's idea. Keep prompts short: they are resent on every step.
-"""
-
 from dataclasses import dataclass, field
 
 
@@ -12,7 +7,7 @@ class Agent:
     system: str
     tools: list[str]
     handoffs: list[str] = field(default_factory=list)
-    use_mcp: bool = True  # include every tool from servers in mcp.json
+    include_mcp_tools: bool = True
 
 
 AGENTS: dict[str, Agent] = {
