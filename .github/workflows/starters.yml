@@ -1,6 +1,5 @@
 name: starters
 
-# Keeps every starter green between runs. Also runs weekly so dependency drift shows up before the next run.
 on:
   pull_request:
     paths: ["starters/**", ".github/workflows/starters.yml"]
