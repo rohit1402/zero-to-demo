@@ -1,13 +1,14 @@
 # Lessons
 
-One entry per event, written by the `retro` skill. Rohit approves which lessons change the kit.
+One entry per run, written by the `retro` skill. The owner approves which lessons change the kit.
 
 ## Template
-- Event, date:
+- Run, date, mode:
 - Stack:
-- Idea and result:
+- Idea or goal, and result:
 - Worked:
 - Broke:
 - Usage: top 3 consumers
 - Planned against actual, per phase:
 - Proposed kit changes (approved: yes or no):
+- Product mode, next milestone draft:

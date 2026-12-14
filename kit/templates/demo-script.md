@@ -1,4 +1,6 @@
-# Demo script (2 minutes)
+# Demo script
+
+Hackathon: the 2 minute demo. Product: the core user journey this milestone delivers.
 
 The exact steps on screen, in order. This drives the spec, the build and the tests.
 
