@@ -15,7 +15,6 @@ function show(value: unknown): string {
   return typeof value === 'string' ? value : JSON.stringify(value, null, 2);
 }
 
-/** Shows each agent step live in the demo: model turns, tool calls, results and handoffs. */
 export function TraceViewer({ trace }: { trace: TraceStep[] }) {
   return (
     <ol className="space-y-2" aria-label="Agent trace">

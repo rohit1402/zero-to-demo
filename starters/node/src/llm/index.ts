@@ -10,7 +10,6 @@ export const providerName = () => env('LLM_PROVIDER', 'mock') || 'mock';
 
 let cached: LLM | undefined;
 
-/** Pick the adapter from LLM_PROVIDER. Default is mock, so nothing spends usage by accident. */
 export function getLLM(): LLM {
   if (cached) return cached;
   const provider = providerName();

@@ -5,7 +5,6 @@ import { config } from './config.js';
 
 let db: DatabaseSync | undefined;
 
-/** Open the SQLite file, creating and seeding it from ../contract/seed.sql on first start. */
 export function getDb(): DatabaseSync {
   if (db) return db;
   fs.mkdirSync(path.dirname(config.databasePath), { recursive: true });
