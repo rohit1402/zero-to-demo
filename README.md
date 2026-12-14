@@ -54,4 +54,3 @@ In product mode, the retro drafts the next milestone, so the next `/kickoff` sta
 
 ## Between runs
 - `kit/lessons.md` grows one entry per run. The owner approves which lessons change the kit.
-- CI tests every starter weekly to catch what pins don't cover, like a yanked package or a new runner image.
