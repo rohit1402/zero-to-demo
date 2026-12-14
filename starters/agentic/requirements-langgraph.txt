@@ -1,0 +1,2 @@
+# Optional. Install only when the idea needs branching flows; then set AGENT_ENGINE=langgraph.
+langgraph>=0.4
