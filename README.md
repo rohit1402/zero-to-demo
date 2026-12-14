@@ -26,7 +26,7 @@ In product mode, the retro drafts the next milestone, so the next `/kickoff` sta
 - Auto mode is a user-level choice: start with `--permission-mode auto`, or set `permissions.defaultMode`
   to `auto` in `~/.claude/settings.json`. The repo's `.claude/settings.json` adds an allowlist for git, gh,
   npm, uv and the test runners.
-- `gh auth login`, Node 22.13+, Python 3.12+ and `uv`.
+- `gh auth login`, Node 22.23.5, Python 3.13 and `uv` 0.11.32 (the versions the starters are pinned and tested on).
 - In `/mcp`, turn off any MCP server the run doesn't need.
 
 ## How it works
@@ -54,5 +54,6 @@ In product mode, the retro drafts the next milestone, so the next `/kickoff` sta
 
 ## Between runs
 - `kit/lessons.md` grows one entry per run. The owner approves which lessons change the kit.
-- CI reruns every starter's tests weekly, so dependency drift shows up before the next run.
+- Every dependency is pinned to an exact version. CI still reinstalls and tests every starter weekly, to catch what pins don't cover: a yanked package, a new runner image, a Node or Python patch release.
+- To upgrade a dependency on purpose: change its pin, reinstall, run the tests, commit the lockfile.
 - To update a vendored skill, read its new SKILL.md, then run `scripts/vendor-skill.sh` with the new commit.

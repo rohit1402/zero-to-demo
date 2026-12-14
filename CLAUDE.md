@@ -23,6 +23,7 @@ at the final submit or release. Start or resume a run with `/kickoff`.
 - Nothing outside this repo and the preview deploy. Submissions and launches use the owner's accounts, so leave a ready-to-paste pack.
 - Git: one-line commit messages, no em dashes, no trailers. Small commits on task branches.
 - Write no personal names into the repo. Say "the owner".
+- Pin every dependency to an exact version: npm with `save-exact`, Python in `requirements.in` compiled to fully pinned `requirements.txt`, CI actions by commit SHA, `npx` and `npm create` with `@<version>`.
 - No comments or docstrings in code. If code needs a comment, rename or restructure it until it doesn't. Explanations go in the starter's `CLAUDE.md`.
 
 ## Team (subagents in `.claude/agents/`, run one at a time)
