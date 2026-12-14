@@ -1,6 +1,6 @@
 # Starters
 
-Pre-built apps so no event spends tokens on setup. The `starter-setup` skill copies them into `app/`.
+Pre-built apps so no run spends tokens on setup. The `starter-setup` skill copies them into `app/`.
 
 | Starter | What | Combine with |
 |---|---|---|
