@@ -1,0 +1,10 @@
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+data/
+dist/
+test-results/
+playwright-report/
+.env
+.claude/settings.local.json
