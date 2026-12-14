@@ -17,8 +17,9 @@ jobs:
       matrix:
         variant: [base, ai, agentic]
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with: { version: "0.11.32" }
       - name: Assemble ${{ matrix.variant }}
         run: |
           mkdir -p /tmp/app && cp -r starters/contract /tmp/app/contract && cp -r starters/fastapi /tmp/app/api
@@ -27,7 +28,7 @@ jobs:
       - name: Test
         working-directory: /tmp/app/api
         run: |
-          uv venv --python 3.12
+          uv venv --python 3.13
           uv pip install -r requirements-dev.txt
           if [ -f requirements-agentic.txt ]; then uv pip install -r requirements-agentic.txt -r requirements-langgraph.txt; fi
           .venv/bin/pytest -q
@@ -36,9 +37,9 @@ jobs:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: starters/node } }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm, cache-dependency-path: starters/node/package-lock.json }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: { node-version-file: starters/node/.nvmrc, cache: npm, cache-dependency-path: starters/node/package-lock.json }
       - run: npm ci
       - run: npm run build
       - run: npm test
@@ -47,9 +48,9 @@ jobs:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: starters/react } }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm, cache-dependency-path: starters/react/package-lock.json }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: { node-version-file: starters/react/.nvmrc, cache: npm, cache-dependency-path: starters/react/package-lock.json }
       - run: npm ci
       - run: npm run build
       - run: npm test
