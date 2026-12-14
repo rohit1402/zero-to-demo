@@ -1,0 +1,58 @@
+name: starters
+
+# Keeps every starter green between events. Also runs weekly so dependency drift shows up before an event.
+on:
+  pull_request:
+    paths: ["starters/**", ".github/workflows/starters.yml"]
+  push:
+    branches: [main]
+    paths: ["starters/**"]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  fastapi:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        variant: [base, ai, agentic]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Assemble ${{ matrix.variant }}
+        run: |
+          mkdir -p /tmp/app && cp -r starters/contract /tmp/app/contract && cp -r starters/fastapi /tmp/app/api
+          if [ "${{ matrix.variant }}" = ai ]; then cp -r starters/fastapi-ai/. /tmp/app/api/; fi
+          if [ "${{ matrix.variant }}" = agentic ]; then cp -r starters/fastapi-ai/. /tmp/app/api/ && cp -r starters/agentic/. /tmp/app/api/; fi
+      - name: Test
+        working-directory: /tmp/app/api
+        run: |
+          uv venv --python 3.12
+          uv pip install -r requirements-dev.txt
+          if [ -f requirements-agentic.txt ]; then uv pip install -r requirements-agentic.txt -r requirements-langgraph.txt; fi
+          .venv/bin/pytest -q
+
+  node:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: starters/node } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: starters/node/package-lock.json }
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+
+  react:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: starters/react } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: starters/react/package-lock.json }
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e -- --trace off
