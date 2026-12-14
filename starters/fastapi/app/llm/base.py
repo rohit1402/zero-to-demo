@@ -1,14 +1,3 @@
-"""Provider-agnostic LLM interface.
-
-Messages use one neutral shape for every provider:
-  {"role": "user", "content": "..."}
-  {"role": "assistant", "content": "...", "tool_calls": [ToolCall...], "raw": <provider message>}
-  {"role": "tool", "tool_call_id": "...", "name": "...", "content": "..."}
-Tools use {"name", "description", "parameters": <JSON schema>}.
-Each adapter translates to and from its provider. "raw" lets an adapter replay its own
-assistant turns unchanged (Claude needs its thinking blocks passed back as they came).
-"""
-
 from dataclasses import dataclass, field
 from typing import Any, Iterator, Protocol
 
@@ -24,11 +13,11 @@ class ToolCall:
 class LLMResponse:
     text: str
     tool_calls: list[ToolCall] = field(default_factory=list)
-    raw: Any = None
+    provider_content: Any = None
     stop_reason: str | None = None
 
     def as_message(self) -> dict:
-        return {"role": "assistant", "content": self.text, "tool_calls": self.tool_calls, "raw": self.raw}
+        return {"role": "assistant", "content": self.text, "tool_calls": self.tool_calls, "provider_content": self.provider_content}
 
 
 class LLM(Protocol):

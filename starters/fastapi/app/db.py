@@ -5,7 +5,6 @@ from app import config
 
 
 def init_db() -> None:
-    """Create and seed the SQLite file on first start."""
     config.DATABASE_PATH.parent.mkdir(parents=True, exist_ok=True)
     fresh = not config.DATABASE_PATH.exists()
     with connect() as conn:

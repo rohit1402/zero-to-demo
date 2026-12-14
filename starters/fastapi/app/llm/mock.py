@@ -1,5 +1,3 @@
-"""Deterministic mock: no keys, no usage. Default during build."""
-
 import re
 import uuid
 from typing import Iterator

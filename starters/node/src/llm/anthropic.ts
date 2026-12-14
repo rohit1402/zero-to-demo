@@ -4,7 +4,6 @@ import { LLMError, type ChatMessage, type LLM } from './types.js';
 
 const DEFAULT_MODEL = 'claude-opus-5-5';
 
-/** Claude through the official SDK, with server-side refusal fallback unless ANTHROPIC_FALLBACKS is empty. */
 export class AnthropicLLM implements LLM {
   name = 'anthropic';
   client: Anthropic;

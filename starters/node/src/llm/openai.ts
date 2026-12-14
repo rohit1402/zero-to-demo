@@ -2,7 +2,6 @@ import OpenAI from 'openai';
 import { env } from '../config.js';
 import { LLMError, type ChatMessage, type LLM } from './types.js';
 
-/** Any OpenAI-compatible chat API: OpenAI, Gemini, Ollama, OpenRouter, Groq, LM Studio. */
 export const PRESETS: Record<string, { baseURL?: string; key?: string }> = {
   openai: { key: 'OPENAI_API_KEY' },
   gemini: { baseURL: 'https://generativelanguage.googleapis.com/v1beta/openai/', key: 'GEMINI_API_KEY' },
