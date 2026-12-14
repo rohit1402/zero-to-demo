@@ -54,6 +54,4 @@ In product mode, the retro drafts the next milestone, so the next `/kickoff` sta
 
 ## Between runs
 - `kit/lessons.md` grows one entry per run. The owner approves which lessons change the kit.
-- Every dependency is pinned to an exact version. CI still reinstalls and tests every starter weekly, to catch what pins don't cover: a yanked package, a new runner image, a Node or Python patch release.
-- To upgrade a dependency on purpose: change its pin, reinstall, run the tests, commit the lockfile.
-- To update a vendored skill, read its new SKILL.md, then run `scripts/vendor-skill.sh` with the new commit.
+- CI tests every starter weekly to catch what pins don't cover, like a yanked package or a new runner image.
