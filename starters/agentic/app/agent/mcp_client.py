@@ -1,15 +1,10 @@
-"""MCP client: connects to the servers in mcp.json and exposes their tools as `server__tool`.
-
-Supports stdio servers ({"command", "args", "env"}) and streamable HTTP servers ({"url", "headers"}).
-${VAR} in strings is replaced from the environment. A server that fails to start is skipped and logged.
-"""
-
 import asyncio
 import json
 import logging
 import os
 import re
 from contextlib import AsyncExitStack
+from dataclasses import dataclass
 from typing import Any
 
 from app.config import ROOT, env
@@ -27,10 +22,17 @@ def _expand(value: Any) -> Any:
     return value
 
 
+@dataclass
+class RemoteTool:
+    server: str
+    name: str
+    spec: dict
+
+
 class MCPManager:
     def __init__(self) -> None:
         self.sessions: dict[str, Any] = {}
-        self.tools: dict[str, tuple[str, str, dict]] = {}  # public name -> (server, tool, spec)
+        self.tools: dict[str, RemoteTool] = {}
         self._task: asyncio.Task | None = None
         self._ready = asyncio.Event()
         self._stop = asyncio.Event()
@@ -79,19 +81,19 @@ class MCPManager:
                             "description": tool.description or "",
                             "parameters": tool.input_schema or {"type": "object", "properties": {}},
                         }
-                        self.tools[public] = (name, tool.name, spec)
+                        self.tools[public] = RemoteTool(server=name, name=tool.name, spec=spec)
                     self.sessions[name] = client
-                except Exception as exc:  # one bad server must not stop the demo
+                except Exception as exc:
                     log.warning("MCP server %s skipped: %s", name, exc)
             self._ready.set()
             await self._stop.wait()
 
     def specs(self) -> list[dict]:
-        return [spec for _, _, spec in self.tools.values()]
+        return [tool.spec for tool in self.tools.values()]
 
     async def call(self, public_name: str, args: dict) -> Any:
-        server, tool, _ = self.tools[public_name]
-        result = await self.sessions[server].call_tool(tool, args)
+        tool = self.tools[public_name]
+        result = await self.sessions[tool.server].call_tool(tool.name, args)
         parts = [getattr(c, "text", str(c)) for c in result.content]
         return {"error": "\n".join(parts)} if result.is_error else "\n".join(parts)
 

@@ -1,9 +1,4 @@
 #!/usr/bin/env python3
-"""PreToolUse hook: keep only the last 100 lines of test runner output.
-
-Test output is the biggest context sink in a build. This rewrites test commands to pipe through
-`tail -n 100` while keeping the runner's exit code. Other commands pass through untouched.
-"""
 
 import json
 import re

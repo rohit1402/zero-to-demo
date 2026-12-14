@@ -1,5 +1,3 @@
-"""Any OpenAI-compatible chat API: OpenAI, Gemini, Ollama, OpenRouter, Groq, LM Studio."""
-
 import json
 from typing import Iterator
 

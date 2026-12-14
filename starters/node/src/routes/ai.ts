@@ -13,7 +13,6 @@ ai.post('/ai/chat', async (req, res, next) => {
   }
 });
 
-/** Server-sent events: data: {"delta": "..."} then data: [DONE]. Same as the FastAPI AI overlay. */
 ai.post('/ai/stream', async (req, res, next) => {
   try {
     const { messages, system } = req.body as { messages: ChatMessage[]; system?: string };

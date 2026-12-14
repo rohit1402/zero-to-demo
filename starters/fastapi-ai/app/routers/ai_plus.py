@@ -1,5 +1,3 @@
-"""AI overlay: streaming chat, document ingest and retrieval (embed, store, search) in SQLite."""
-
 import json
 
 from fastapi import APIRouter
@@ -76,7 +74,6 @@ class AskRequest(BaseModel):
 
 @router.post("/ai/ask")
 def ask(body: AskRequest):
-    """Retrieval-augmented answer: search, then answer from the top matches."""
     hits = search_docs(body.question, body.k)
     context = "\n\n".join(f"[{h['title']}]\n{h['body']}" for h in hits)
     llm = get_llm()
